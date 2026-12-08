@@ -12,9 +12,33 @@
 .film-grid-media{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
 .film-video-frame{aspect-ratio:16/9;background:#090809;isolation:isolate}
 .portfolio-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090809}
-.portfolio-video.is-rotated{width:56.25%;height:177.78%;left:21.875%;top:-38.89%;object-fit:contain;transform:rotate(90deg);transform-origin:center}
+
 .film-tag{position:absolute;z-index:2;top:13px;left:14px;padding:7px 9px;background:#171315b8;color:#f4e8e9;font-size:8px;letter-spacing:.15em;pointer-events:none}
 .about-photo{min-height:490px;height:100%;overflow:hidden;background:#2b1b20}
 .about-photo img{width:100%;height:100%;min-height:490px;object-fit:cover;object-position:center 35%}
 @media(max-width:850px){.film-grid-media{grid-template-columns:1fr 1fr}.about-photo,.about-photo img{min-height:390px}}
 @media(max-width:520px){.film-grid-media{grid-template-columns:1fr}.film-video-frame{aspect-ratio:16/9}.about-photo,.about-photo img{min-height:330px}}
+
+
+/* Focused media and legibility corrections — original type and palette retained */
+.nav{font-size:12px}
+.eyebrow,.section-index,.media-label,.hero-bottom,.film-tag,.film-number,.films-footer,.text-action,.button,.text-link,.photo-placeholder figcaption,.placeholder-disclaimer,.enquiry-form label,.form-hint,.form-status,.direct-contact,.contact-config-note,.footer-social,.copyright{font-size:12px}
+.hero-video{object-position:78% center}
+.hero-shade{background:linear-gradient(90deg,rgba(16,12,14,.88) 0%,rgba(26,16,22,.66) 32%,rgba(26,16,22,.12) 66%,rgba(26,16,22,0) 100%)}
+.film-grid-media{display:flex;flex-wrap:nowrap;gap:20px;overflow-x:auto;overflow-y:hidden;padding:0 0 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#8e626c #2a2024}
+.film-card{flex:0 0 clamp(230px,24vw,340px);min-width:0;scroll-snap-align:start}
+.film-video-frame{position:relative;background:transparent;overflow:hidden;isolation:isolate}
+.film-video-frame:has(.portrait-film){aspect-ratio:9/16}
+.film-video-frame:has(.landscape-film){aspect-ratio:16/9}
+.portfolio-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:transparent;transform:none;writing-mode:horizontal-tb}
+.film-tag{font-size:12px}
+.prewedding-feature{position:relative;min-width:0;min-height:360px;aspect-ratio:16/11;overflow:hidden;background:var(--wine)}
+.prewedding-feature .photo-image{position:absolute;inset:0}
+.about-section{display:flex;justify-content:center;text-align:center}
+.about-copy{width:min(760px,100%);margin-inline:auto}
+.about-copy .eyebrow{margin-bottom:18px}
+.about-copy>p:not(.eyebrow){margin:0 auto 20px;max-width:620px}
+.whatsapp-float{background:#f1e9e5;color:#171315;border:2px solid #171315;font-size:14px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 30px #0005}
+.whatsapp-float:hover{background:#fff;color:#171315}
+@media(max-width:850px){.nav{font-size:12px}.film-grid-media{gap:14px}.film-card{flex-basis:clamp(230px,38vw,300px)}.prewedding-feature{min-height:280px}}
+@media(max-width:520px){.film-grid-media{gap:12px;padding-right:7%;scroll-padding-left:0}.film-card{flex-basis:72vw}.film-video-frame:has(.portrait-film){aspect-ratio:9/16}.film-video-frame:has(.landscape-film){aspect-ratio:16/9}.hero-sub,.intro-layout>p,.section-heading>p,.prewedding-copy>p,.about-copy>p:not(.eyebrow),.enquiry-heading>p:last-child{font-size:16px;line-height:1.8}.eyebrow,.section-index,.media-label,.hero-bottom,.film-tag,.film-number,.films-footer,.text-action,.button,.text-link,.photo-placeholder figcaption,.placeholder-disclaimer,.enquiry-form label,.direct-contact,.footer-social,.copyright{font-size:12px}.prewedding-feature{min-height:230px}}
