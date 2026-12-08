@@ -32,7 +32,20 @@ document.querySelectorAll(".film-card").forEach((card, index) => {
   const heading = card.querySelector(".film-meta h3");
   const video = card.querySelector("video");
   if (heading) heading.textContent = title;
-  if (video) video.setAttribute("aria-label", "Vishal Thakare " + title);
+  if (video) {
+    video.setAttribute("aria-label", "Vishal Thakare " + title);
+    const frame = card.querySelector(".film-video-frame");
+    const sizeCardToVideo = () => {
+      if (!video.videoWidth || !video.videoHeight || !frame) return;
+      const ratio = video.videoWidth / video.videoHeight;
+      frame.style.aspectRatio = video.videoWidth + " / " + video.videoHeight;
+      const mediaHeight = frame.getBoundingClientRect().height;
+      card.style.width = Math.round(mediaHeight * ratio) + "px";
+    };
+    video.addEventListener("loadedmetadata", sizeCardToVideo, { once: true });
+    if (video.readyState >= 1) sizeCardToVideo();
+    window.addEventListener("resize", sizeCardToVideo);
+  }
 });
 
 const form = document.getElementById("enquiry-form");
