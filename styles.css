@@ -57,3 +57,16 @@
 @media(max-width:520px){.film-video-frame{height:clamp(220px,65vw,320px)}.film-grid-media{gap:12px}}
 .placeholder-disclaimer{margin-bottom:0}
 .gallery-link{margin-top:12px}
+
+
+/* Fixed social contact buttons */
+.floating-contact{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;gap:10px}
+.floating-contact__button{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 20px #0004;transition:transform .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
+.floating-contact__button svg{width:25px;height:25px;display:block}
+.floating-contact__instagram{background:#171315;color:#f1e9e5;border:1px solid #f1e9e5}
+.floating-contact__whatsapp{background:#A63D50;color:#f1e9e5;border:1px solid #A63D50}
+.floating-contact__button:hover{transform:scale(1.06);box-shadow:0 7px 24px #0005}
+.floating-contact__button:active{transform:scale(.94)}
+.floating-contact.is-hidden{display:none}
+@media(max-width:850px){.floating-contact__button{width:52px;height:52px}.floating-contact__button svg{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){.floating-contact__button{transition:none}}
