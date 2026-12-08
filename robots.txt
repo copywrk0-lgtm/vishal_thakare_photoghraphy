@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# This is a private demo preview. Do not index or crawl.
