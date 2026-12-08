@@ -1,0 +1,6 @@
+const menuButton=document.querySelector(".menu-toggle");const nav=document.querySelector(".nav");menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));});nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");}));document.getElementById("year").textContent=new Date().getFullYear();
+
+// Add Vishal's WhatsApp number here in international format, digits only.
+// Example for India: 919876543210 (no +, spaces or dashes).
+const WHATSAPP_NUMBER="ADD_NUMBER_HERE";
+document.getElementById("enquiry-form").addEventListener("submit",event=>{event.preventDefault();const form=new FormData(event.currentTarget);const fields=[`Hello Vishal, I'd like to enquire about photography / films.`,`Name: ${form.get("name")}`,`Phone: ${form.get("phone")}`,`Event: ${form.get("event")}`,`Event date: ${form.get("date")||"Not decided yet"}`,`Details: ${form.get("message")||"Please share more details."}`];if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){alert("The enquiry form is ready. Add Vishal's WhatsApp number in script.js to activate direct WhatsApp enquiries.");return;}window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fields.join("\n"))}`,"_blank","noopener");});
