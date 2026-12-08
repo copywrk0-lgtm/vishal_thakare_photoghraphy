@@ -46,3 +46,14 @@
 .wordmark small{font-size:12px}
 .hero-fallback{background-position:78% center}
 @media(max-width:520px){.hero-fallback{background-position:78% center}}
+
+
+/* Film dimensions are set from each video's loaded metadata. */
+.film-grid-media{display:flex;flex-wrap:nowrap;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory}
+.film-card{flex:0 0 auto;width:var(--film-card-width,260px);min-width:0;scroll-snap-align:start}
+.film-video-frame{height:clamp(240px,30vw,360px);width:100%;aspect-ratio:auto;background:transparent;overflow:hidden}
+.portfolio-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090809}
+@media(max-width:850px){.film-video-frame{height:clamp(240px,42vw,340px)}}
+@media(max-width:520px){.film-video-frame{height:clamp(220px,65vw,320px)}.film-grid-media{gap:12px}}
+.placeholder-disclaimer{margin-bottom:0}
+.gallery-link{margin-top:12px}
