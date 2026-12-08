@@ -23,35 +23,7 @@ nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => 
 }));
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Only create a YouTube iframe after a visitor chooses a film.
-const filmCards = document.querySelectorAll(".film-card");
-filmCards.forEach((card, index) => {
-  const film = SITE_CONFIG.youtubeFilms[index];
-  if (!film) return;
-  const frame = card.querySelector(".film-frame");
-  const metaTitle = card.querySelector(".film-meta h3");
-  const category = card.querySelector(".film-meta .eyebrow");
-  if (metaTitle) metaTitle.textContent = film.title;
-  if (category) category.textContent = film.category;
-  if (!film.videoId) return;
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "film-load";
-  button.setAttribute("aria-label", "Play " + film.title);
-  button.innerHTML = '<span class="placeholder-icon" aria-hidden="true">▶</span><span class="placeholder-title">Play film</span>';
-  button.addEventListener("click", () => {
-    const iframe = document.createElement("iframe");
-    iframe.className = "film-player";
-    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(film.videoId) + "?autoplay=1&rel=0";
-    iframe.title = film.title;
-    iframe.loading = "lazy";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.allowFullscreen = true;
-    frame.replaceChildren(iframe);
-  }, { once: true });
-  frame.append(button);
-});
+// Portfolio films are native HTML5 videos, loaded only when the visitor plays them.
 
 // Build both prefilled contact routes locally; no form data is sent to a server.
 const form = document.getElementById("enquiry-form");
