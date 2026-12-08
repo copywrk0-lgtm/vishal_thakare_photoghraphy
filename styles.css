@@ -30,7 +30,7 @@
 .film-video-frame{position:relative;background:transparent;overflow:hidden;isolation:isolate}
 .film-video-frame:has(.portrait-film){aspect-ratio:9/16}
 .film-video-frame:has(.landscape-film){aspect-ratio:16/9}
-.portfolio-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:transparent;transform:none;writing-mode:horizontal-tb}
+.portfolio-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:transparent;}
 .film-tag{font-size:12px}
 .prewedding-feature{position:relative;min-width:0;min-height:360px;aspect-ratio:16/11;overflow:hidden;background:var(--wine)}
 .prewedding-feature .photo-image{position:absolute;inset:0}
