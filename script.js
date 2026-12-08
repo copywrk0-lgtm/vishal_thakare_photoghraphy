@@ -90,12 +90,36 @@ if (floatingWhatsApp && validNumber) {
 }
 
 if (floatingContact && enquirySection && "IntersectionObserver" in window) {
-  const enquiryObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      floatingContact.classList.toggle("is-hidden", entry.isIntersecting);
+  const enquiryForm = enquirySection.querySelector(".enquiry-form");
+  const updateFloatingContact = () => {
+    if (!enquiryForm) {
+      floatingContact.classList.remove("is-hidden");
+      return;
+    }
+
+    const floatingRect = floatingContact.getBoundingClientRect();
+    const formControls = enquiryForm.querySelectorAll("input, select, textarea");
+    const overlapsFormControl = Array.from(formControls).some(control => {
+      const rect = control.getBoundingClientRect();
+      const visible = rect.width > 0 && rect.height > 0 &&
+        rect.bottom > 0 && rect.top < window.innerHeight;
+      return visible &&
+        rect.right > floatingRect.left &&
+        rect.left < floatingRect.right &&
+        rect.bottom > floatingRect.top &&
+        rect.top < floatingRect.bottom;
     });
-  }, { threshold: 0.08 });
-  enquiryObserver.observe(enquirySection);
+
+    floatingContact.classList.toggle("is-hidden", overlapsFormControl);
+  };
+
+  const enquiryObserver = new IntersectionObserver(updateFloatingContact, {
+    threshold: 0
+  });
+  enquiryObserver.observe(enquiryForm || enquirySection);
+  window.addEventListener("scroll", updateFloatingContact, { passive: true });
+  window.addEventListener("resize", updateFloatingContact);
+  updateFloatingContact();
 }
 
 if (directEmail) {
