@@ -5,7 +5,7 @@ const FILM_TITLES = [
 ];
 
 // Add a verified WhatsApp number (digits only) and/or email when supplied.
-const SITE_CONFIG = { whatsappNumber: "", email: "" };
+const SITE_CONFIG = { whatsappNumber: "918975797782", email: "" };
 const INSTAGRAM_DM = "https://ig.me/m/vishal_thakare_photography";
 
 const menuButton = document.querySelector(".menu-toggle");
@@ -53,35 +53,33 @@ const status = document.getElementById("form-status");
 const whatsappFloat = document.getElementById("whatsapp-float");
 const directWhatsApp = document.getElementById("direct-whatsapp");
 const directEmail = document.getElementById("direct-email");
-const validNumber = /^\d{10,15}$/.test(SITE_CONFIG.whatsappNumber);
-const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(SITE_CONFIG.email);
+const validNumber = /^\\d{10,15}$/.test(SITE_CONFIG.whatsappNumber);
+const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(SITE_CONFIG.email);
 
-if (validNumber) {
-  const url = "https://wa.me/" + SITE_CONFIG.whatsappNumber;
-  if (directWhatsApp) {
-    directWhatsApp.href = url;
-    directWhatsApp.textContent = "WhatsApp ↗";
-  }
-  if (whatsappFloat) {
-    whatsappFloat.href = url;
-    whatsappFloat.target = "_blank";
-    whatsappFloat.rel = "noopener noreferrer";
-    whatsappFloat.setAttribute("aria-label", "WhatsApp contact");
-  }
-} else {
-  if (directWhatsApp) {
-    directWhatsApp.href = INSTAGRAM_DM;
-    directWhatsApp.textContent = "Instagram DM ↗";
-    directWhatsApp.target = "_blank";
-    directWhatsApp.rel = "noopener noreferrer";
-  }
-  if (whatsappFloat) {
-    whatsappFloat.href = INSTAGRAM_DM;
-    whatsappFloat.target = "_blank";
-    whatsappFloat.rel = "noopener noreferrer";
-    whatsappFloat.setAttribute("aria-label", "Message on Instagram");
-  }
+function buildEnquiryMessage() {
+  const data = form ? new FormData(form) : new FormData();
+  return [
+    "Hello Vishal, I'd like to enquire about photography / films.",
+    "Name: " + (data.get("name") || "Not provided"),
+    "Wedding date: " + (data.get("date") || "Not decided yet"),
+    "Location: " + (data.get("location") || "Not decided yet"),
+    "Service: " + (data.get("service") || "Not selected"),
+    "Plans: " + (data.get("message") || "I'd love to know more.")
+  ].join("\\n");
 }
+
+function whatsappEnquiryUrl() {
+  return "https://wa.me/" + SITE_CONFIG.whatsappNumber +
+    "?text=" + encodeURIComponent(buildEnquiryMessage());
+}
+
+[directWhatsApp, whatsappFloat].forEach(link => {
+  if (!link || !validNumber) return;
+  link.href = whatsappEnquiryUrl();
+  link.addEventListener("click", () => {
+    link.href = whatsappEnquiryUrl();
+  });
+});
 
 if (directEmail) {
   if (validEmail) directEmail.href = "mailto:" + SITE_CONFIG.email;
@@ -90,54 +88,25 @@ if (directEmail) {
 
 form?.addEventListener("submit", event => {
   event.preventDefault();
-  const data = new FormData(form);
-  const message = [
-    "Hello Vishal, I'd like to enquire about photography / films.",
-    "Name: " + (data.get("name") || ""),
-    "Event date: " + (data.get("date") || "Not decided yet"),
-    "Service: " + (data.get("service") || ""),
-    "Location: " + (data.get("location") || "Not decided yet"),
-    "Message: " + (data.get("message") || "Please share more details.")
-  ].join("\n");
-  const encoded = encodeURIComponent(message);
-  const actions = [];
-
   if (validNumber) {
-    actions.push({
-      label: "Open WhatsApp",
-      url: "https://wa.me/" + SITE_CONFIG.whatsappNumber + "?text=" + encoded
-    });
-  }
-  if (validEmail) {
-    actions.push({
-      label: "Open email",
-      url: "mailto:" + SITE_CONFIG.email + "?subject=" +
-        encodeURIComponent("Photography enquiry") + "&body=" + encoded
-    });
-  }
-
-  if (!actions.length) {
     status.replaceChildren();
-    const note = document.createElement("span");
-    note.textContent = "Your enquiry is ready. Send Vishal a message on ";
     const link = document.createElement("a");
-    link.href = INSTAGRAM_DM;
+    link.href = whatsappEnquiryUrl();
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Instagram DM ↗";
-    status.append(note, link);
+    link.className = "contact-result";
+    link.textContent = "Open WhatsApp ↗";
+    status.append(document.createTextNode("Your message is ready: "), link);
     return;
   }
 
   status.replaceChildren();
-  status.append(document.createTextNode("Your message is ready. Choose where to send it: "));
-  actions.forEach(action => {
-    const link = document.createElement("a");
-    link.href = action.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.className = "contact-result";
-    link.textContent = action.label + " ↗";
-    status.append(link);
-  });
+  const note = document.createElement("span");
+  note.textContent = "Your enquiry is ready. Send Vishal a message on ";
+  const link = document.createElement("a");
+  link.href = INSTAGRAM_DM;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Instagram DM ↗";
+  status.append(note, link);
 });
