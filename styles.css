@@ -42,3 +42,7 @@
 .whatsapp-float:hover{background:#fff;color:#171315}
 @media(max-width:850px){.nav{font-size:12px}.film-grid-media{gap:14px}.film-card{flex-basis:clamp(230px,38vw,300px)}.prewedding-feature{min-height:280px}}
 @media(max-width:520px){.film-grid-media{gap:12px;padding-right:7%;scroll-padding-left:0}.film-card{flex-basis:72vw}.film-video-frame:has(.portrait-film){aspect-ratio:9/16}.film-video-frame:has(.landscape-film){aspect-ratio:16/9}.hero-sub,.intro-layout>p,.section-heading>p,.prewedding-copy>p,.about-copy>p:not(.eyebrow),.enquiry-heading>p:last-child{font-size:16px;line-height:1.8}.eyebrow,.section-index,.media-label,.hero-bottom,.film-tag,.film-number,.films-footer,.text-action,.button,.text-link,.photo-placeholder figcaption,.placeholder-disclaimer,.enquiry-form label,.direct-contact,.footer-social,.copyright{font-size:12px}.prewedding-feature{min-height:230px}}
+
+.wordmark small{font-size:12px}
+.hero-fallback{background-position:78% center}
+@media(max-width:520px){.hero-fallback{background-position:78% center}}
