@@ -53,8 +53,8 @@ const status = document.getElementById("form-status");
 const whatsappFloat = document.getElementById("whatsapp-float");
 const directWhatsApp = document.getElementById("direct-whatsapp");
 const directEmail = document.getElementById("direct-email");
-const validNumber = /^\\d{10,15}$/.test(SITE_CONFIG.whatsappNumber);
-const validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(SITE_CONFIG.email);
+const validNumber = /^\d{10,15}$/.test(SITE_CONFIG.whatsappNumber);
+const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(SITE_CONFIG.email);
 
 function buildEnquiryMessage() {
   const data = form ? new FormData(form) : new FormData();
@@ -65,7 +65,7 @@ function buildEnquiryMessage() {
     "Location: " + (data.get("location") || "Not decided yet"),
     "Service: " + (data.get("service") || "Not selected"),
     "Plans: " + (data.get("message") || "I'd love to know more.")
-  ].join("\\n");
+  ].join("\n");
 }
 
 function whatsappEnquiryUrl() {
