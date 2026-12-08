@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# This is a private demo preview. Do not index or crawl.
+# The page-level meta robots tag and Vercel X-Robots-Tag prevent indexing.
