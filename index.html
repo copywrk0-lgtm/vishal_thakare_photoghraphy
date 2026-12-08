@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171411">
+  <meta name="theme-color" content="#171315">
   <meta name="description" content="Vishal Thakare Photography & Films — wedding photography, pre-wedding stories and cinematic films.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
   <title>Vishal Thakare — Photography & Films</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,125 +14,134 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="intro"><span>VISHAL THAKARE</span><i>Photography & Films</i></div>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="#top"><span>Vishal Thakare</span><small>PHOTOGRAPHY & FILMS</small></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav">
-      <a href="#stories">Stories</a><a href="#films">Films</a><a href="#experience">Experience</a><a href="#about">About</a>
-      <a class="nav-cta" href="#enquire">Enquire <b>↗</b></a>
+    <a class="wordmark" href="#top" aria-label="Vishal Thakare Photography home">
+      <span>Vishal Thakare</span><small>PHOTOGRAPHY <i>&</i> FILMS</small>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#films">Films</a><a href="#weddings">Weddings</a><a href="#prewedding">Pre-wedding</a><a href="#about">About</a>
+      <a class="nav-cta" href="#enquiry">Let's talk <b>↗</b></a>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <img class="hero-image" src="assets/images/17-moonlit-couple.webp" alt="A couple together beneath the night sky">
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/placeholders/hero-poster.svg" aria-label="Wedding highlight film">
+        <source src="assets/videos/hero-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-fallback" aria-hidden="true"></div>
       <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="eyebrow light">WEDDING PHOTOGRAPHY · CINEMATIC FILMS</p>
-        <h1>Some moments<br>deserve to <em>stay.</em></h1>
-        <p class="hero-sub">Honest emotions. Beautiful details.<br>Stories told through photographs and film.</p>
-        <a class="round-link" href="#stories"><span>Explore the stories</span><b>↓</b></a>
+      <div class="hero-content">
+        <p class="eyebrow eyebrow-light"><span></span> WEDDING PHOTOGRAPHY & CINEMATIC FILMS</p>
+        <h1 id="hero-title">Your day.<br>Your people.<br><em>Your story.</em></h1>
+        <p class="hero-sub">The big celebrations, the little in-between moments, and everything you'll want to feel again.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#films">Watch the films <span>↗</span></a>
+          <a class="text-action" href="#enquiry">Enquire about your date <span>↓</span></a>
+        </div>
       </div>
-      <div class="hero-note"><span>01 — 04</span><span>MADE TO BE REMEMBERED</span></div>
+      <div class="hero-bottom"><span>VISHAL THAKARE · INDIA</span><span class="hero-scroll">SCROLL TO EXPLORE ↓</span></div>
+      <span class="media-label hero-media-label">HERO FILM PLACEHOLDER · REPLACE WITH APPROVED MP4</span>
     </section>
 
-    <section class="intro-section section-pad">
-      <p class="eyebrow">A LITTLE MORE THAN A PHOTOGRAPH</p>
-      <div class="intro-grid">
-        <h2>Not just how it <em>looked.</em><br>How it <em>felt.</em></h2>
-        <p>From the quiet moments before the ceremony to the celebrations that stay with you, we create photographs and films that bring you back to the feeling.</p>
+    <section class="intro section-pad">
+      <p class="eyebrow">A LITTLE MORE THAN A PICTURE</p>
+      <div class="intro-layout">
+        <h2>Made of moments<br>that <em>stay with you.</em></h2>
+        <p>Every celebration has its own energy. We’re here to capture the people, the feeling and all the moments that make your story yours — in photographs and films.</p>
       </div>
     </section>
 
-    <section id="stories" class="stories-section section-pad">
+    <section class="films section-pad" id="films">
+      <div class="section-topline"><p class="eyebrow eyebrow-light">THE FILM COLLECTION</p><span class="section-index">01 / FILMS</span></div>
+      <div class="section-heading section-heading-light">
+        <h2>Relive it<br><em>in motion.</em></h2>
+        <p>Press play when you're ready. Each film will open only when you choose it, so the page stays quick to load.</p>
+      </div>
+      <div class="film-grid" id="film-grid" aria-live="polite">
+        <article class="film-card">
+          <div class="film-frame media-placeholder"><span class="placeholder-kicker">FILM 01</span><span class="placeholder-icon">▶</span><span class="placeholder-title">Wedding highlight</span><span class="placeholder-note">YouTube video ID to be added</span></div>
+          <div class="film-meta"><div><span class="eyebrow">WEDDING FILM</span><h3>Wedding story 01</h3></div><span class="film-number">01</span></div>
+        </article>
+        <article class="film-card">
+          <div class="film-frame media-placeholder"><span class="placeholder-kicker">FILM 02</span><span class="placeholder-icon">▶</span><span class="placeholder-title">Wedding highlight</span><span class="placeholder-note">YouTube video ID to be added</span></div>
+          <div class="film-meta"><div><span class="eyebrow">WEDDING FILM</span><h3>Wedding story 02</h3></div><span class="film-number">02</span></div>
+        </article>
+        <article class="film-card">
+          <div class="film-frame media-placeholder"><span class="placeholder-kicker">FILM 03</span><span class="placeholder-icon">▶</span><span class="placeholder-title">Pre-wedding film</span><span class="placeholder-note">YouTube video ID to be added</span></div>
+          <div class="film-meta"><div><span class="eyebrow">PRE-WEDDING FILM</span><h3>A story before forever</h3></div><span class="film-number">03</span></div>
+        </article>
+      </div>
+      <div class="films-footer"><span>MORE FILMS COMING SOON</span><a href="https://www.youtube.com/@Vishalthakarephotography" target="_blank" rel="noopener noreferrer">Visit YouTube channel ↗</a></div>
+    </section>
+
+    <section class="gallery-section section-pad" id="weddings">
+      <div class="section-topline"><p class="eyebrow">THE WEDDING COLLECTION</p><span class="section-index">02 / PHOTOGRAPHS</span></div>
       <div class="section-heading">
-        <div><p class="eyebrow">THE PORTFOLIO</p><h2>Stories worth <em>keeping.</em></h2></div>
-        <p>A collection of moments, details and people<br>that made each celebration their own.</p>
+        <h2>All the colour.<br>All the <em>feeling.</em></h2>
+        <p>From the first look to the last dance — a place for the celebrations, details and people that make a wedding unforgettable.</p>
       </div>
-      <div class="photo-grid">
-        <figure class="photo tall"><img src="assets/images/01-mandap-couple.webp" alt="Couple sharing a moment beneath a floral wedding mandap"><figcaption><span>THE CELEBRATION</span><b>01</b></figcaption></figure>
-        <figure class="photo"><img src="assets/images/02-bride-mirror.webp" alt="Bride reflected in a warm, dramatic mirror"><figcaption><span>THE QUIET MOMENTS</span><b>02</b></figcaption></figure>
-        <figure class="photo wide"><img src="assets/images/04-sunlit-couple.webp" alt="Couple in soft afternoon sunlight"><figcaption><span>THE TWO OF YOU</span><b>03</b></figcaption></figure>
-        <figure class="photo"><img src="assets/images/05-bride-under-veil.webp" alt="Bride beneath a flowing veil outdoors"><figcaption><span>THE DETAILS</span><b>04</b></figcaption></figure>
-        <figure class="photo tall"><img src="assets/images/11-bride-glass-reflection.webp" alt="Bride framed by a reflective glass wall"><figcaption><span>THE PORTRAITS</span><b>05</b></figcaption></figure>
-        <figure class="photo"><img src="assets/images/09-couple-closeup.webp" alt="An intimate close-up of a couple"><figcaption><span>THE CONNECTION</span><b>06</b></figcaption></figure>
-        <figure class="photo wide"><img src="assets/images/08-yellow-confetti.webp" alt="A joyful bride surrounded by falling petals"><figcaption><span>THE JOY</span><b>07</b></figcaption></figure>
-        <figure class="photo"><img src="assets/images/16-bride-amber-room.webp" alt="Bride in a warmly lit room"><figcaption><span>THE ATMOSPHERE</span><b>08</b></figcaption></figure>
+      <div class="photo-grid wedding-grid">
+        <figure class="photo-placeholder photo-tall"><div class="placeholder-art art-burgundy"><span>PHOTO PLACEHOLDER 01</span><b>Wedding photograph</b></div><figcaption>THE CELEBRATION <span>01</span></figcaption></figure>
+        <figure class="photo-placeholder"><div class="placeholder-art art-rose"><span>PHOTO PLACEHOLDER 02</span><b>Wedding photograph</b></div><figcaption>THE DETAILS <span>02</span></figcaption></figure>
+        <figure class="photo-placeholder photo-wide"><div class="placeholder-art art-plum"><span>PHOTO PLACEHOLDER 03</span><b>Wedding photograph</b></div><figcaption>THE PEOPLE <span>03</span></figcaption></figure>
+        <figure class="photo-placeholder"><div class="placeholder-art art-wine"><span>PHOTO PLACEHOLDER 04</span><b>Wedding photograph</b></div><figcaption>THE PORTRAITS <span>04</span></figcaption></figure>
+        <figure class="photo-placeholder photo-tall"><div class="placeholder-art art-charcoal"><span>PHOTO PLACEHOLDER 05</span><b>Wedding photograph</b></div><figcaption>THE MOMENTS <span>05</span></figcaption></figure>
+        <figure class="photo-placeholder"><div class="placeholder-art art-red"><span>PHOTO PLACEHOLDER 06</span><b>Wedding photograph</b></div><figcaption>THE JOY <span>06</span></figcaption></figure>
       </div>
-      <div class="center-link"><a class="text-link" href="https://www.instagram.com/vishal_thakare_photography/" target="_blank" rel="noreferrer">See more on Instagram <span>↗</span></a></div>
+      <p class="placeholder-disclaimer">PLACEHOLDER FRAMES — REAL PHOTOGRAPHS TO BE ADDED WITH THE PHOTOGRAPHER'S APPROVAL.</p>
+      <div class="gallery-link"><a class="text-link" href="https://www.instagram.com/vishal_thakare_photography/" target="_blank" rel="noopener noreferrer">Follow on Instagram <span>↗</span></a></div>
     </section>
 
-    <section id="films" class="films-section">
-      <div class="films-heading section-pad">
-        <p class="eyebrow light">MOVING PICTURES</p>
-        <div class="section-heading">
-          <h2>Some stories are<br>better <em>in motion.</em></h2>
-          <p>Press play. Feel it all again.</p>
-        </div>
+    <section class="prewedding-section section-pad" id="prewedding">
+      <div class="section-topline"><p class="eyebrow eyebrow-light">BEFORE THE BIG DAY</p><span class="section-index">03 / PRE-WEDDING</span></div>
+      <div class="prewedding-layout">
+        <div class="prewedding-copy"><h2>Just the two<br>of <em>you.</em></h2><p>A little time away from the plans and the crowd. Pre-wedding photographs and films that feel like you.</p><a class="button button-outline" href="#enquiry">Plan your shoot <span>↗</span></a></div>
+        <div class="prewedding-placeholder media-placeholder"><span class="placeholder-kicker">PRE-WEDDING PHOTO / FILM</span><span class="placeholder-title">Your story, before the celebration</span><span class="placeholder-note">Approved media to be added</span></div>
       </div>
-      <div class="film-row">
-        <article class="film-card"><video controls preload="metadata" playsinline poster="assets/images/03-yellow-bride-garden.webp"><source src="assets/films/film-01.mp4" type="video/mp4"></video><p>WEDDING FILM <span>01</span></p></article>
-        <article class="film-card"><video controls preload="metadata" playsinline poster="assets/images/14-red-bridal-detail.webp"><source src="assets/films/film-02.mp4" type="video/mp4"></video><p>WEDDING FILM <span>02</span></p></article>
-        <article class="film-card"><video controls preload="metadata" playsinline poster="assets/images/04-sunlit-couple.webp"><source src="assets/films/film-03.mp4" type="video/mp4"></video><p>WEDDING FILM <span>03</span></p></article>
-        <article class="film-card"><video controls preload="metadata" playsinline poster="assets/images/02-bride-mirror.webp"><source src="assets/films/film-04.mp4" type="video/mp4"></video><p>WEDDING FILM <span>04</span></p></article>
-        <article class="film-card"><video controls preload="metadata" playsinline poster="assets/images/08-yellow-confetti.webp"><source src="assets/films/film-05.mp4" type="video/mp4"></video><p>WEDDING FILM <span>05</span></p></article>
-        <article class="film-card"><video controls preload="metadata" playsinline poster="assets/images/11-bride-glass-reflection.webp"><source src="assets/films/film-06.mp4" type="video/mp4"></video><p>WEDDING FILM <span>06</span></p></article>
-        <article class="film-card"><video controls preload="metadata" playsinline poster="assets/images/17-moonlit-couple.webp"><source src="assets/films/film-07.mp4" type="video/mp4"></video><p>WEDDING FILM <span>07</span></p></article>
-        <article class="film-card"><video controls preload="metadata" playsinline poster="assets/images/05-bride-under-veil.webp"><source src="assets/films/film-08.mp4" type="video/mp4"></video><p>WEDDING FILM <span>08</span></p></article>
-      </div>
-      <div class="film-footer section-pad"><span>MORE FILMS & STORIES</span><a href="https://www.youtube.com/@Vishalthakarephotography" target="_blank" rel="noreferrer">Visit the YouTube channel ↗</a></div>
-    </section>
-
-    <section id="experience" class="experience-section section-pad">
-      <p class="eyebrow">WHAT WE DO</p>
-      <div class="experience-grid">
-        <h2>For the days<br>you'll <em>never forget.</em></h2>
-        <div class="service-list">
-          <article><span>01</span><div><h3>Wedding Photography</h3><p>The big moments, the in-between ones, and everything that makes your day yours.</p></div><b>↗</b></article>
-          <article><span>02</span><div><h3>Pre-wedding Stories</h3><p>A little time together, somewhere beautiful, captured in your own way.</p></div><b>↗</b></article>
-          <article><span>03</span><div><h3>Cinematic Films</h3><p>Movement, sound and emotion — a film that lets you relive the day.</p></div><b>↗</b></article>
-          <article><span>04</span><div><h3>Wedding Celebrations</h3><p>From intimate ceremonies to full-scale celebrations, every detail matters.</p></div><b>↗</b></article>
-        </div>
+      <div class="prewedding-strip">
+        <div class="photo-placeholder"><div class="placeholder-art art-rose"><span>PRE-WEDDING PLACEHOLDER 01</span></div></div>
+        <div class="photo-placeholder"><div class="placeholder-art art-plum"><span>PRE-WEDDING PLACEHOLDER 02</span></div></div>
+        <div class="photo-placeholder"><div class="placeholder-art art-wine"><span>PRE-WEDDING PLACEHOLDER 03</span></div></div>
       </div>
     </section>
 
-    <section class="feature-quote">
-      <img src="assets/images/15-bride-sunlight.jpg" alt="Bride in warm sunlight">
-      <div class="quote-shade"></div>
-      <blockquote>“The photographs become<br>the way you <em>return.</em>”</blockquote>
-      <p>VISHAL THAKARE · PHOTOGRAPHY & FILMS</p>
+    <section class="about-section section-pad" id="about">
+      <div class="about-visual">
+        <div class="about-placeholder"><span>PHOTOGRAPHER PORTRAIT</span><b>Vishal Thakare</b><small>Replace with an approved portrait</small></div>
+      </div>
+      <div class="about-copy"><p class="eyebrow">BEHIND THE CAMERA</p><h2>Meet <em>Vishal.</em></h2><p>This is where Vishal can introduce himself in his own words — what he loves about photographing weddings, how he works with couples, and what they can expect from the experience.</p><p class="placeholder-disclaimer">PERSONAL BIOGRAPHY TO BE PROVIDED AND APPROVED BY VISHAL.</p><a class="text-link" href="https://www.instagram.com/vishal_thakare_photography/" target="_blank" rel="noopener noreferrer">Connect on Instagram <span>↗</span></a></div>
     </section>
 
-    <section id="about" class="about-section section-pad">
-      <div class="about-image"><img src="assets/images/12-architectural-bride.webp" alt="Bride framed by architectural lines"></div>
-      <div class="about-copy"><p class="eyebrow">BEHIND THE LENS</p><h2>Made with care.<br>Remembered <em>forever.</em></h2><p>Every wedding has its own rhythm. Our approach is to notice the little things, make space for real moments and tell the story as it unfolds — naturally, thoughtfully and beautifully.</p><a class="text-link" href="https://www.instagram.com/vishal_thakare_photography/" target="_blank" rel="noreferrer">Connect on Instagram <span>↗</span></a></div>
-    </section>
-
-    <section id="enquire" class="enquire-section section-pad">
-      <p class="eyebrow light">LET'S MAKE SOMETHING MEANINGFUL</p>
-      <h2>Your story starts<br>with a <em>hello.</em></h2>
-      <p class="enquire-sub">Tell us a little about your celebration. We'll get back to you with the next steps.</p>
-      <form id="enquiry-form">
+    <section class="enquiry-section section-pad" id="enquiry">
+      <div class="enquiry-heading"><p class="eyebrow eyebrow-light">TELL US WHAT YOU'RE PLANNING</p><h2>Let's start with<br>a <em>hello.</em></h2><p>Share a few details about your celebration. Your message will open in WhatsApp or your email app, ready for you to send.</p></div>
+      <form class="enquiry-form" id="enquiry-form">
         <div class="form-grid">
-          <label>Your name<input name="name" placeholder="Name" required></label>
-          <label>Phone number<input name="phone" type="tel" placeholder="Your number" required></label>
-          <label>Event type<select name="event" required><option value="">Choose an event</option><option>Wedding</option><option>Pre-wedding</option><option>Engagement</option><option>Other celebration</option></select></label>
+          <label>Your name<input name="name" autocomplete="name" placeholder="What should we call you?" required></label>
           <label>Event date<input name="date" type="date"></label>
+          <label>What are you planning?<select name="service" required><option value="">Choose a service</option><option>Wedding photography & film</option><option>Pre-wedding photography</option><option>Pre-wedding film</option><option>Event coverage</option><option>Something else</option></select></label>
+          <label>Where is it happening?<input name="location" autocomplete="address-level2" placeholder="City or venue"></label>
         </div>
-        <label class="message-label">A little about your plans<textarea name="message" rows="3" placeholder="Location, dates, what you have in mind..."></textarea></label>
-        <button class="submit-btn" type="submit">Send enquiry on WhatsApp <span>↗</span></button>
-        <p class="form-note">This form opens WhatsApp with your enquiry ready to send.</p>
+        <label class="message-label">A little about your plans<textarea name="message" rows="3" placeholder="Anything you'd like Vishal to know?"></textarea></label>
+        <div class="form-actions"><button class="button button-accent" type="submit">Prepare my enquiry <span>↗</span></button><span class="form-hint">No account or form submission backend needed.</span></div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
+      <div class="direct-contact"><span>Prefer a quick message?</span><a href="https://wa.me/" id="direct-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp <b>↗</b></a><a href="mailto:" id="direct-email">Email <b>↗</b></a></div>
+      <p class="contact-config-note">Contact links will activate once Vishal's verified WhatsApp number and email are added.</p>
     </section>
   </main>
 
-  <footer class="footer">
-    <a class="wordmark" href="#top"><span>Vishal Thakare</span><small>PHOTOGRAPHY & FILMS</small></a>
-    <p>Photographs for today.<br>Memories for always.</p>
-    <div class="footer-links"><a href="https://www.instagram.com/vishal_thakare_photography/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://www.youtube.com/@Vishalthakarephotography" target="_blank" rel="noreferrer">YouTube ↗</a></div>
+  <footer class="site-footer">
+    <a class="wordmark" href="#top"><span>Vishal Thakare</span><small>PHOTOGRAPHY <i>&</i> FILMS</small></a>
+    <p>Wedding photography & cinematic films.</p>
+    <div class="footer-social"><a href="https://www.instagram.com/vishal_thakare_photography/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.youtube.com/@Vishalthakarephotography" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
     <small class="copyright">© <span id="year"></span> VISHAL THAKARE PHOTOGRAPHY & FILMS</small>
   </footer>
-  <script src="script.js"></script>
+  <a class="whatsapp-float is-unconfigured" href="#enquiry" id="whatsapp-float" aria-label="WhatsApp contact"> <span class="whatsapp-symbol">◔</span><span>Let's talk</span></a>
+  <script src="script.js" defer></script>
 </body>
 </html>
