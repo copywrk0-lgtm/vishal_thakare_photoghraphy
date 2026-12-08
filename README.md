@@ -1,28 +1,22 @@
-# Vishal Thakare Photography & Films — website demo
+# Vishal Thakare Photography & Films — demo
 
-A responsive, single-page editorial portfolio built with plain HTML, CSS and JavaScript.
+Static HTML/CSS/JS portfolio preview. No framework migration or backend.
 
-## Included
-- The actual photographs supplied in the conversation (17 images)
-- The supplied video clips (8 MP4 files) in the Films section
-- Instagram and YouTube links
-- Responsive mobile navigation
-- Enquiry form that prepares a WhatsApp message
+## Before launch
+- Replace `assets/videos/hero-loop.mp4` with a short, compressed MP4 approved by Vishal.
+- Replace `assets/images/placeholders/hero-poster.svg` only if a real approved poster is supplied.
+- Replace the CSS placeholder frames with approved photographs; do not use mood-board or stock images as portfolio work.
+- Add the real YouTube video IDs to `SITE_CONFIG.youtubeFilms` in `script.js`.
+- Add Vishal's verified WhatsApp number and email to `SITE_CONFIG` in `script.js`.
+- Replace the About copy with a biography approved by Vishal.
 
-## Before publishing
-1. Open `script.js`.
-2. Replace `ADD_NUMBER_HERE` with Vishal's WhatsApp number in international digits-only format (for example `919876543210`).
-3. Confirm the final wording, service list, and all selected photos/videos with Vishal.
-4. Check that he has approved use of all supplied photographs and video clips on the public website.
-5. Deploy the folder to Vercel (or any static hosting provider).
+## Media behaviour
+- The hero video is muted, looping and inline. The poster remains visible if the MP4 is not present.
+- YouTube iframes are created only after a visitor clicks a configured film.
+- The enquiry form builds prefilled WhatsApp and/or mailto links in the browser. No form data is sent to a server.
 
-## Run locally
-Open `index.html` in a browser, or run a local static server from this folder:
-`python -m http.server 8000`
+## Search visibility
+The site has `noindex, nofollow` metadata, a blocking `robots.txt`, and a Vercel `X-Robots-Tag` header. This discourages indexing but is not access control. Use Vercel Deployment Protection if the preview must be private.
 
-Then visit `http://localhost:8000`.
-
-## Notes
-- No business phone number, location, pricing, awards, testimonials or years of experience have been invented.
-- The uploaded films are locally bundled for the demo. YouTube channel link is provided for the complete public film catalogue.
-- The WhatsApp number is intentionally left as a configuration placeholder until the correct business number is confirmed.
+## Local preview
+Open `index.html` directly or serve the folder with any static development server.
