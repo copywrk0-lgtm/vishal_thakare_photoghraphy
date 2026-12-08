@@ -50,7 +50,9 @@ document.querySelectorAll(".film-card").forEach((card, index) => {
 
 const form = document.getElementById("enquiry-form");
 const status = document.getElementById("form-status");
-const whatsappFloat = document.getElementById("whatsapp-float");
+const floatingWhatsApp = document.getElementById("floating-whatsapp");
+const floatingContact = document.getElementById("floating-contact");
+const enquirySection = document.getElementById("enquiry");
 const directWhatsApp = document.getElementById("direct-whatsapp");
 const directEmail = document.getElementById("direct-email");
 const validNumber = /^\d{10,15}$/.test(SITE_CONFIG.whatsappNumber);
@@ -73,13 +75,28 @@ function whatsappEnquiryUrl() {
     "?text=" + encodeURIComponent(buildEnquiryMessage());
 }
 
-[directWhatsApp, whatsappFloat].forEach(link => {
+[directWhatsApp].forEach(link => {
   if (!link || !validNumber) return;
   link.href = whatsappEnquiryUrl();
   link.addEventListener("click", () => {
     link.href = whatsappEnquiryUrl();
   });
 });
+
+const quickWhatsAppMessage = "Hi Vishal, I found your website and would like to talk about my wedding.";
+if (floatingWhatsApp && validNumber) {
+  floatingWhatsApp.href = "https://wa.me/" + SITE_CONFIG.whatsappNumber +
+    "?text=" + encodeURIComponent(quickWhatsAppMessage);
+}
+
+if (floatingContact && enquirySection && "IntersectionObserver" in window) {
+  const enquiryObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      floatingContact.classList.toggle("is-hidden", entry.isIntersecting);
+    });
+  }, { threshold: 0.08 });
+  enquiryObserver.observe(enquirySection);
+}
 
 if (directEmail) {
   if (validEmail) directEmail.href = "mailto:" + SITE_CONFIG.email;
